@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PERSONAL.OS — Multi-Device Personal Cockpit</title>
+  <style>
+    :root {
+      --bg: #f2ece1;
+      --panel: #faf6ee;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --accent: #d97706;
+      --border: #1c1917;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--border);
+      padding: 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 3px 8px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 26px; }
+    h2 { margin: 24px 0 8px; font-size: 16px; color: var(--accent); text-transform: uppercase; }
+    p, li { color: var(--muted); font-size: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .card {
+      border: 1px solid var(--border);
+      padding: 12px;
+      background: var(--bg);
+    }
+    .card strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 13px; }
+    .links {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    a { color: var(--ink); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge">PERSONAL.OS // COCKPIT</div>
+    <h1>Your Personal Productivity HUD Across Desktop &amp; Mobile</h1>
+    <p>
+      PERSONAL.OS brings together your daily tasks, Pomodoro focus timer, habits, calendar &amp; timeline,
+      notes, weather, world feeds, AI study/task assistant, and AI Friends Circle in one fast,
+      offline-first workspace synced across Windows, Android, iOS, and Web.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Multi-Device Cloud Sync</strong>
+        Real-time sync with offline queuing across desktop and mobile.
+      </div>
+      <div class="card">
+        <strong>Focus &amp; Planning</strong>
+        Tasks, Pomodoro timer, habit punch-cards, and daily event timeline.
+      </div>
+      <div class="card">
+        <strong>AI Assistant &amp; Study Quiz</strong>
+        Structured explanations, note summaries, and interactive flashcards.
+      </div>
+      <div class="card">
+        <strong>Friends Circle</strong>
+        Check-ins, shared context, and optional push notification reminders.
+      </div>
+    </div>
+
+    <h2>Support &amp; Account</h2>
+    <p>
+      Need help or want to request account assistance? Contact
+      <a href="mailto:personalos.support@gmail.com">personalos.support@gmail.com</a>.
+      Users can also delete their account and all cloud data directly inside the app settings.
+    </p>
+
+    <nav class="links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+    </nav>
+  </main>
+</body>
+</html>
