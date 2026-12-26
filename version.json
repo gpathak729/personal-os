@@ -1,10 +1,10 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "nativeVersion": "1.0.3",
-  "bundleVersion": "1.0.3",
-  "notes": "Zero-link automatic background updates for Windows & Android.",
+  "bundleVersion": "1.0.4",
+  "notes": "Fix missing world clock labels (NYC/LON/TYO) & undefined pins on the 3D globe.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.3.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.4.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
