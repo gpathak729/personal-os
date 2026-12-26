@@ -1,7 +1,10 @@
 {
-  "version": "1.0.2",
-  "notes": "Cleaner Settings UI (removed raw snapshot clutter) + Smart Focus Modes.",
+  "version": "1.0.3",
+  "nativeVersion": "1.0.3",
+  "bundleVersion": "1.0.3",
+  "notes": "Zero-link automatic background updates for Windows & Android.",
+  "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.2.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.3.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
