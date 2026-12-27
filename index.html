@@ -467,6 +467,69 @@
     .mode-detail-item strong { display: block; font-size: 14px; margin-bottom: 2px; }
     .mode-detail-item p { margin: 0; font-size: 13px; color: var(--muted); }
 
+    /* Feedback Modal */
+    .fb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .fb-backdrop.open { display: flex; }
+    .fb-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .fb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .fb-cats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .fb-cat {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      background: var(--inset);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fb-cat.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .fb-input {
+      width: 100%;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; padding-top: 28px; }
       .cards-grid { grid-template-columns: 1fr 1fr; }
@@ -740,11 +803,39 @@
       <span id="copyInviteStatus" class="mono" style="margin-left: 6px; color: var(--green); font-size: 11px;"></span>
     </div>
     <div>
-      <a href="mailto:personalos.support@gmail.com?subject=PERSONAL.OS%20Feedback">Send Feedback</a>
+      <button id="openFeedbackBtn" class="theme-btn mono" type="button" style="margin-right: 14px; padding: 3px 8px;">SEND FEEDBACK</button>
       <a href="./privacy.html">Privacy Policy</a>
       <a href="./terms.html">Terms of Service</a>
     </div>
   </footer>
+
+  <!-- In-Page Feedback Modal -->
+  <div id="fbBackdrop" class="fb-backdrop" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="fb-modal">
+      <div class="fb-head">
+        <strong id="fbTitle" class="mono" style="font-size: 13px; color: var(--accent);">SEND FEEDBACK // BETA</strong>
+        <button id="closeFeedbackBtn" class="theme-btn mono" type="button" style="padding: 3px 8px;">CLOSE</button>
+      </div>
+      <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted);">
+        Tell us what worked or what broke. Inside the installed app, you can also submit feedback in 1 tap from the top bar.
+      </p>
+      <div class="fb-cats">
+        <button type="button" class="fb-cat mono active" data-fb-cat="Bug Report">BUG REPORT</button>
+        <button type="button" class="fb-cat mono" data-fb-cat="Feature Idea">FEATURE IDEA</button>
+        <button type="button" class="fb-cat mono" data-fb-cat="Love It">LOVE IT</button>
+      </div>
+      <textarea id="fbMessage" class="fb-input" rows="4" placeholder="Write your feedback or bug report here..."></textarea>
+      <div class="fb-actions">
+        <button id="fbGmailBtn" type="button" class="btn btn-primary" style="padding: 8px 14px; font-size: 12.5px;">Open in Gmail</button>
+        <button id="fbCopyBtn" type="button" class="btn btn-secondary" style="padding: 8px 14px; font-size: 12.5px;">Copy Email &amp; Message</button>
+      </div>
+      <div id="fbStatus" class="mono" style="margin-top: 8px; font-size: 11px; color: var(--green);"></div>
+      <div style="margin-top: 8px; font-size: 11.5px; color: var(--muted);">
+        Email: <strong>personalos.support@gmail.com</strong> ·
+        <a id="fbMailtoLink" href="mailto:personalos.support@gmail.com?subject=PERSONAL.OS%20Feedback" style="color: var(--accent);">Use default mail app</a>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -850,6 +941,78 @@
               if (copyInviteStatus) copyInviteStatus.textContent = 'Invite message copied!';
             }
           } catch (e) {}
+        });
+      }
+      // In-page Feedback Modal (works even when mailto: has no handler)
+      var fbBackdrop = document.getElementById('fbBackdrop');
+      var openFeedbackBtn = document.getElementById('openFeedbackBtn');
+      var closeFeedbackBtn = document.getElementById('closeFeedbackBtn');
+      var fbMessage = document.getElementById('fbMessage');
+      var fbStatus = document.getElementById('fbStatus');
+      var fbGmailBtn = document.getElementById('fbGmailBtn');
+      var fbCopyBtn = document.getElementById('fbCopyBtn');
+      var fbMailtoLink = document.getElementById('fbMailtoLink');
+      var fbCat = 'Bug Report';
+
+      function openFbModal() {
+        if (!fbBackdrop) return;
+        fbBackdrop.classList.add('open');
+        if (fbStatus) fbStatus.textContent = '';
+        if (fbMessage) fbMessage.focus();
+      }
+      function closeFbModal() {
+        if (fbBackdrop) fbBackdrop.classList.remove('open');
+      }
+      if (openFeedbackBtn) openFeedbackBtn.addEventListener('click', openFbModal);
+      if (closeFeedbackBtn) closeFeedbackBtn.addEventListener('click', closeFbModal);
+      if (fbBackdrop) {
+        fbBackdrop.addEventListener('click', function (e) {
+          if (e.target === fbBackdrop) closeFbModal();
+        });
+      }
+      document.querySelectorAll('.fb-cat').forEach(function (cBtn) {
+        cBtn.addEventListener('click', function () {
+          fbCat = cBtn.getAttribute('data-fb-cat') || 'Bug Report';
+          document.querySelectorAll('.fb-cat').forEach(function (x) { x.classList.remove('active'); });
+          cBtn.classList.add('active');
+        });
+      });
+      if (fbGmailBtn) {
+        fbGmailBtn.addEventListener('click', function () {
+          var body = (fbMessage && fbMessage.value.trim()) || 'Hi, here is my feedback on PERSONAL.OS:';
+          var subj = 'PERSONAL.OS Feedback [' + fbCat + ']';
+          var url =
+            'https://mail.google.com/mail/?view=cm&fs=1&to=' +
+            encodeURIComponent('personalos.support@gmail.com') +
+            '&su=' +
+            encodeURIComponent(subj) +
+            '&body=' +
+            encodeURIComponent(body);
+          window.open(url, '_blank', 'noopener,noreferrer');
+          if (fbStatus) fbStatus.textContent = 'Opening Gmail compose in a new tab...';
+        });
+      }
+      if (fbCopyBtn) {
+        fbCopyBtn.addEventListener('click', async function () {
+          var body = (fbMessage && fbMessage.value.trim()) || '';
+          var clip = 'To: personalos.support@gmail.com\nSubject: PERSONAL.OS Feedback [' + fbCat + ']\n\n' + body;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(clip);
+              if (fbStatus) fbStatus.textContent = 'Copied personalos.support@gmail.com & message!';
+            }
+          } catch (e) {}
+        });
+      }
+      if (fbMailtoLink) {
+        fbMailtoLink.addEventListener('click', function () {
+          var body = (fbMessage && fbMessage.value.trim()) || '';
+          var subj = 'PERSONAL.OS Feedback [' + fbCat + ']';
+          fbMailtoLink.href =
+            'mailto:personalos.support@gmail.com?subject=' +
+            encodeURIComponent(subj) +
+            '&body=' +
+            encodeURIComponent(body);
         });
       }
     })();
