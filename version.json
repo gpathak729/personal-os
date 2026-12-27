@@ -1,10 +1,10 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "nativeVersion": "1.0.3",
-  "bundleVersion": "1.0.8",
-  "notes": "Auto-updating Public Holidays & multi-faith Festivals with Why & Origin summaries, Weekly Recap preview, and clean pre-launch polish.",
+  "bundleVersion": "1.0.9",
+  "notes": "Live update progress status, 1-tap Check Updates button in Settings, and periodic/resume auto-update checks.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.8.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.9.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
