@@ -1,11 +1,11 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.15",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.14",
-  "bundleChecksum": "99b2014d2273ec38daba542f2cb41a65137e7d1c2be3ab4bdbdd3925718cde3c",
-  "notes": "Bring Your Own AI Key (Groq / Grok / Gemini) in Settings -> Account, plus smoother Notes auto-sync while typing.",
+  "bundleVersion": "1.0.15",
+  "bundleChecksum": "d9dc9fba920585dd8f4a21ff738fea071bc72a3094cf59374ce12ebe2b1325e9",
+  "notes": "Fixes Windows auto-updater hang (disables stalled differential range download + live progress in Settings) + BYOK AI keys + smooth Notes sync.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.14.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.15.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
