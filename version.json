@@ -1,10 +1,10 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "nativeVersion": "1.0.3",
-  "bundleVersion": "1.0.7",
-  "notes": "Expanded News Wire to 6 safe categories (World, Tech, AI, Science, Finance, Sports) and added 1-click Quick Links (GitHub, Spotify, YouTube, Gmail, ChatGPT, Notion, Calendar, Wikipedia).",
+  "bundleVersion": "1.0.8",
+  "notes": "Auto-updating Public Holidays & multi-faith Festivals with Why & Origin summaries, Weekly Recap preview, and clean pre-launch polish.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.7.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.8.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
