@@ -546,7 +546,7 @@
     <div class="container topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-tag mono">PERSONAL.OS</span>
-        <span class="beta-pill mono">FREE BETA</span>
+        <span id="topBetaPill" class="beta-pill mono">50-USER BETA</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links">
@@ -563,7 +563,7 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <span class="kicker mono">ANDROID &amp; WINDOWS · FREE BETA</span>
+        <span class="kicker mono">ANDROID &amp; WINDOWS · 50-USER FREE BETA</span>
         <h1>One focus cockpit for your work, habits, and daily goals.</h1>
         <p>
           Whether you are shipping projects, building a calm routine, or prepping for an exam—keep your tasks,
@@ -576,19 +576,19 @@
             class="btn btn-primary"
             href="https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk"
           >
-            Download for Android (.apk · 7 MB)
+            Download for Android (.apk · 8 MB)
           </a>
           <a
             id="windowsBtn"
             class="btn btn-secondary"
-            href="https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.11.exe"
+            href="https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.12.exe"
           >
-            Download for Windows (.exe · 104 MB)
+            Download for Windows (.exe · 105 MB)
           </a>
         </div>
 
-        <div class="hero-note">
-          <strong>Free Beta Access:</strong> Includes 15 free AI chats per day, automatic phone-to-laptop sync, and check-in reminders.
+        <div id="betaLiveBanner" class="hero-note">
+          <strong>50-User Free Beta:</strong> Capped at the first 50 testers so everyone gets fast, reliable access to 15 free AI chats/day, phone-to-laptop sync, and check-in reminders.
         </div>
       </div>
 
@@ -780,7 +780,7 @@
           <ol class="steps">
             <li>
               <div class="step-num mono">1</div>
-              <div>Click <strong>Download for Windows</strong> above to save <strong>PERSONAL.OS-Setup-1.0.11.exe</strong>.</div>
+              <div>Click <strong>Download for Windows</strong> above to save <strong>PERSONAL.OS-Setup-1.0.12.exe</strong>.</div>
             </li>
             <li>
               <div class="step-num mono">2</div>
@@ -798,7 +798,7 @@
 
   <footer class="container">
     <div>
-      <strong class="mono">PERSONAL.OS</strong> · Free Beta ·
+      <strong class="mono">PERSONAL.OS</strong> · 50-User Free Beta ·
       <button id="copyInviteBtn" class="theme-btn mono" type="button" style="margin-left: 8px; padding: 3px 8px;">SHARE WITH FRIENDS</button>
       <span id="copyInviteStatus" class="mono" style="margin-left: 6px; color: var(--green); font-size: 11px;"></span>
     </div>
@@ -931,18 +931,59 @@
           document.getElementById('mBuddyDesc').textContent = m.buddyDesc;
         });
       });
+      // Live 50-User Beta Spot Counter (safe RPC, zero user PII)
+      var topBetaPill = document.getElementById('topBetaPill');
+      var betaLiveBanner = document.getElementById('betaLiveBanner');
+      (async function loadBetaSpots() {
+        try {
+          var rpcUrl = 'https://zdpssrcdlitskrdeobcn.supabase.co/rest/v1/rpc/get_beta_status';
+          var anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkcHNzcmNkbGl0c2tyZGVvYmNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcyOTksImV4cCI6MjExMjIyMzI5OX0.hrCv-70YHGXSjfdRYtaTNTeB3V2D01NS_SdtERBMm-c';
+          var r = await fetch(rpcUrl, {
+            method: 'POST',
+            headers: {
+              apikey: anonKey,
+              Authorization: 'Bearer ' + anonKey,
+              'Content-Type': 'application/json'
+            },
+            body: '{}'
+          });
+          if (!r.ok) return;
+          var info = await r.json();
+          if (!info || typeof info.limit !== 'number') return;
+          if (info.full) {
+            if (topBetaPill) {
+              topBetaPill.textContent = 'BETA FULL (' + info.used + '/' + info.limit + ')';
+              topBetaPill.style.borderColor = 'var(--accent)';
+              topBetaPill.style.color = 'var(--accent)';
+            }
+            if (betaLiveBanner) {
+              betaLiveBanner.innerHTML =
+                '<strong style="color:var(--accent)">Beta Full (' + info.used + '/' + info.limit + ' spots claimed):</strong> New account sign-ups are currently paused to keep free AI fast. Existing users can still download below &amp; sign in — or tap <strong>Send Feedback</strong> below to request the next opening.';
+            }
+          } else {
+            if (topBetaPill) {
+              topBetaPill.textContent = info.remaining + ' / ' + info.limit + ' SPOTS LEFT';
+            }
+            if (betaLiveBanner) {
+              betaLiveBanner.innerHTML =
+                '<strong>50-User Free Beta (' + info.remaining + ' of ' + info.limit + ' spots open):</strong> Includes 15 free AI chats per day, automatic phone-to-laptop sync, and check-in reminders.';
+            }
+          }
+        } catch (e) {}
+      })();
+
       // Copy descriptive invite message + download link
       var copyInviteBtn = document.getElementById('copyInviteBtn');
       var copyInviteStatus = document.getElementById('copyInviteStatus');
       if (copyInviteBtn) {
         copyInviteBtn.addEventListener('click', async function () {
           var inviteText = [
-            'Hey! Check out PERSONAL.OS — a free focus & daily planning app that stays synced between your Windows laptop and Android phone.',
+            'Hey! Check out PERSONAL.OS — a free focus & daily planning app (capped at the first 50 beta testers) that stays synced between your Windows laptop and Android phone.',
             '',
             'Tasks, Focus Timer, Habits, Calendar, AI Assistant & Check-in Friends in one clean screen.',
             'Download free beta (Android & Windows): https://gpathak729.github.io/personal-os/',
             '',
-            'Try it out and feel free to forward this to friends!'
+            'Grab a spot while beta openings last!'
           ].join('\n');
           try {
             if (navigator.share) {
@@ -1044,7 +1085,7 @@
                 rating: fbRating,
                 message: text,
                 platform: 'landing-page',
-                app_version: '1.0.11'
+                app_version: '1.0.12'
               })
             });
             if (!resp.ok) throw new Error('HTTP ' + resp.status);
