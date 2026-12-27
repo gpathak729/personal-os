@@ -1,10 +1,11 @@
 {
-  "version": "1.0.12",
-  "nativeVersion": "1.0.3",
-  "bundleVersion": "1.0.12",
-  "notes": "50-user beta cap with live spot counter on Sign-In and improved OAuth error messages.",
+  "version": "1.0.13",
+  "nativeVersion": "1.0.13",
+  "bundleVersion": "1.0.13",
+  "bundleChecksum": "7516a72c0487a838f6001125853def63c39ff140cfaab6088da54cd8eba2bdfe",
+  "notes": "Fixes mobile OTA checksum verification + enforces 50-user beta cap with live spot counter.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.12.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.13.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
