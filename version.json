@@ -1,11 +1,11 @@
 {
-  "version": "1.0.13",
+  "version": "1.0.14",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.13",
-  "bundleChecksum": "7516a72c0487a838f6001125853def63c39ff140cfaab6088da54cd8eba2bdfe",
-  "notes": "Fixes mobile OTA checksum verification + enforces 50-user beta cap with live spot counter.",
+  "bundleVersion": "1.0.14",
+  "bundleChecksum": "99b2014d2273ec38daba542f2cb41a65137e7d1c2be3ab4bdbdd3925718cde3c",
+  "notes": "Bring Your Own AI Key (Groq / Grok / Gemini) in Settings -> Account, plus smoother Notes auto-sync while typing.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.13.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.14.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
