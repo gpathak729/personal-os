@@ -518,7 +518,7 @@
           <a
             id="windowsBtn"
             class="btn btn-secondary"
-            href="https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.4.exe"
+            href="https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.5.exe"
           >
             Download for Windows (.exe · 104 MB)
           </a>
@@ -717,7 +717,7 @@
           <ol class="steps">
             <li>
               <div class="step-num mono">1</div>
-              <div>Click <strong>Download for Windows</strong> above to save <strong>PERSONAL.OS-Setup-1.0.4.exe</strong>.</div>
+              <div>Click <strong>Download for Windows</strong> above to save <strong>PERSONAL.OS-Setup-1.0.5.exe</strong>.</div>
             </li>
             <li>
               <div class="step-num mono">2</div>
@@ -735,12 +735,14 @@
 
   <footer class="container">
     <div>
-      <strong class="mono">PERSONAL.OS</strong> · Free Beta
+      <strong class="mono">PERSONAL.OS</strong> · Free Beta ·
+      <button id="copyInviteBtn" class="theme-btn mono" type="button" style="margin-left: 8px; padding: 3px 8px;">SHARE WITH FRIENDS</button>
+      <span id="copyInviteStatus" class="mono" style="margin-left: 6px; color: var(--green); font-size: 11px;"></span>
     </div>
     <div>
+      <a href="mailto:personalos.support@gmail.com?subject=PERSONAL.OS%20Feedback">Send Feedback</a>
       <a href="./privacy.html">Privacy Policy</a>
       <a href="./terms.html">Terms of Service</a>
-      <a href="mailto:personalos.support@gmail.com">Support</a>
     </div>
   </footer>
 
@@ -826,6 +828,30 @@
           document.getElementById('mBuddyDesc').textContent = m.buddyDesc;
         });
       });
+      // Copy descriptive invite message + download link
+      var copyInviteBtn = document.getElementById('copyInviteBtn');
+      var copyInviteStatus = document.getElementById('copyInviteStatus');
+      if (copyInviteBtn) {
+        copyInviteBtn.addEventListener('click', async function () {
+          var inviteText = [
+            'Hey! Check out PERSONAL.OS — a free focus & daily planning app that stays synced between your Windows laptop and Android phone.',
+            '',
+            'Tasks, Focus Timer, Habits, Calendar, AI Assistant & Check-in Friends in one clean screen.',
+            'Download free beta (Android & Windows): https://gpathak729.github.io/personal-os/',
+            '',
+            'Try it out and feel free to forward this to friends!'
+          ].join('\n');
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: 'PERSONAL.OS — Focus & Daily Hub', text: inviteText });
+              if (copyInviteStatus) copyInviteStatus.textContent = 'Shared!';
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(inviteText);
+              if (copyInviteStatus) copyInviteStatus.textContent = 'Invite message copied!';
+            }
+          } catch (e) {}
+        });
+      }
     })();
   </script>
 </body>
