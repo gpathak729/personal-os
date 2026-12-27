@@ -1,11 +1,11 @@
 {
-  "version": "1.0.15",
+  "version": "1.0.16",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.15",
-  "bundleChecksum": "d9dc9fba920585dd8f4a21ff738fea071bc72a3094cf59374ce12ebe2b1325e9",
-  "notes": "Fixes Windows auto-updater hang (disables stalled differential range download + live progress in Settings) + BYOK AI keys + smooth Notes sync.",
+  "bundleVersion": "1.0.16",
+  "bundleChecksum": "a12c90eb28582faafd4cd87218e2139fabcf2fb1f8d039e81eecfd0a7347acbb",
+  "notes": "App Tour now includes a step-by-step guide to getting a free Groq API key + 1-tap link in Settings -> Account.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.15.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.16.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
