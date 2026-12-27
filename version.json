@@ -1,10 +1,10 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "nativeVersion": "1.0.3",
-  "bundleVersion": "1.0.5",
-  "notes": "Added in-app Feedback & Bug Report modal plus 1-tap Share App invite with friends.",
+  "bundleVersion": "1.0.6",
+  "notes": "Fixed in-app Feedback modal SENDING hang and enabled direct feedback on the landing page.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.5.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.6.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }

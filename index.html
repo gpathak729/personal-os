@@ -581,7 +581,7 @@
           <a
             id="windowsBtn"
             class="btn btn-secondary"
-            href="https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.5.exe"
+            href="https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.6.exe"
           >
             Download for Windows (.exe · 104 MB)
           </a>
@@ -780,7 +780,7 @@
           <ol class="steps">
             <li>
               <div class="step-num mono">1</div>
-              <div>Click <strong>Download for Windows</strong> above to save <strong>PERSONAL.OS-Setup-1.0.5.exe</strong>.</div>
+              <div>Click <strong>Download for Windows</strong> above to save <strong>PERSONAL.OS-Setup-1.0.6.exe</strong>.</div>
             </li>
             <li>
               <div class="step-num mono">2</div>
@@ -820,14 +820,26 @@
         Tell us what worked or what broke. Inside the installed app, you can also submit feedback in 1 tap from the top bar.
       </p>
       <div class="fb-cats">
-        <button type="button" class="fb-cat mono active" data-fb-cat="Bug Report">BUG REPORT</button>
-        <button type="button" class="fb-cat mono" data-fb-cat="Feature Idea">FEATURE IDEA</button>
-        <button type="button" class="fb-cat mono" data-fb-cat="Love It">LOVE IT</button>
+        <button type="button" class="fb-cat mono active" data-fb-cat="Bug Report" data-fb-code="bug">BUG REPORT</button>
+        <button type="button" class="fb-cat mono" data-fb-cat="Feature Idea" data-fb-code="idea">FEATURE IDEA</button>
+        <button type="button" class="fb-cat mono" data-fb-cat="Love It" data-fb-code="praise">LOVE IT</button>
       </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <span class="mono" style="font-size: 11px; color: var(--muted);">HOW IS IT SO FAR?</span>
+        <div id="fbStars" style="display: flex; gap: 4px;">
+          <button type="button" data-star="1" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--accent);padding:0 2px;">★</button>
+          <button type="button" data-star="2" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--accent);padding:0 2px;">★</button>
+          <button type="button" data-star="3" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--accent);padding:0 2px;">★</button>
+          <button type="button" data-star="4" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--accent);padding:0 2px;">★</button>
+          <button type="button" data-star="5" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--accent);padding:0 2px;">★</button>
+        </div>
+      </div>
+      <input id="fbEmail" class="fb-input" type="email" placeholder="Your email (optional, if you want a reply)" style="margin-bottom: 8px;" />
       <textarea id="fbMessage" class="fb-input" rows="4" placeholder="Write your feedback or bug report here..."></textarea>
       <div class="fb-actions">
-        <button id="fbGmailBtn" type="button" class="btn btn-primary" style="padding: 8px 14px; font-size: 12.5px;">Open in Gmail</button>
-        <button id="fbCopyBtn" type="button" class="btn btn-secondary" style="padding: 8px 14px; font-size: 12.5px;">Copy Email &amp; Message</button>
+        <button id="fbSendBtn" type="button" class="btn btn-primary" style="padding: 8px 14px; font-size: 12.5px;">Send Feedback</button>
+        <button id="fbGmailBtn" type="button" class="btn btn-secondary" style="padding: 8px 12px; font-size: 12px;">Open in Gmail</button>
+        <button id="fbCopyBtn" type="button" class="btn btn-secondary" style="padding: 8px 12px; font-size: 12px;">Copy</button>
       </div>
       <div id="fbStatus" class="mono" style="margin-top: 8px; font-size: 11px; color: var(--green);"></div>
       <div style="margin-top: 8px; font-size: 11.5px; color: var(--muted);">
@@ -943,21 +955,42 @@
           } catch (e) {}
         });
       }
-      // In-page Feedback Modal (works even when mailto: has no handler)
+      // In-page Feedback Modal (direct Supabase submit + Gmail/Copy fallbacks)
       var fbBackdrop = document.getElementById('fbBackdrop');
       var openFeedbackBtn = document.getElementById('openFeedbackBtn');
       var closeFeedbackBtn = document.getElementById('closeFeedbackBtn');
+      var fbEmail = document.getElementById('fbEmail');
       var fbMessage = document.getElementById('fbMessage');
       var fbStatus = document.getElementById('fbStatus');
+      var fbSendBtn = document.getElementById('fbSendBtn');
       var fbGmailBtn = document.getElementById('fbGmailBtn');
       var fbCopyBtn = document.getElementById('fbCopyBtn');
       var fbMailtoLink = document.getElementById('fbMailtoLink');
       var fbCat = 'Bug Report';
+      var fbCatCode = 'bug';
+      var fbRating = 5;
+
+      function renderFbStars() {
+        document.querySelectorAll('#fbStars button').forEach(function (sBtn) {
+          var val = Number(sBtn.getAttribute('data-star'));
+          sBtn.style.color = val <= fbRating ? 'var(--accent)' : 'var(--muted)';
+        });
+      }
+      document.querySelectorAll('#fbStars button').forEach(function (sBtn) {
+        sBtn.addEventListener('click', function () {
+          fbRating = Number(sBtn.getAttribute('data-star')) || 5;
+          renderFbStars();
+        });
+      });
 
       function openFbModal() {
         if (!fbBackdrop) return;
         fbBackdrop.classList.add('open');
-        if (fbStatus) fbStatus.textContent = '';
+        renderFbStars();
+        if (fbStatus) {
+          fbStatus.style.color = 'var(--green)';
+          fbStatus.textContent = '';
+        }
         if (fbMessage) fbMessage.focus();
       }
       function closeFbModal() {
@@ -973,10 +1006,64 @@
       document.querySelectorAll('.fb-cat').forEach(function (cBtn) {
         cBtn.addEventListener('click', function () {
           fbCat = cBtn.getAttribute('data-fb-cat') || 'Bug Report';
+          fbCatCode = cBtn.getAttribute('data-fb-code') || 'bug';
           document.querySelectorAll('.fb-cat').forEach(function (x) { x.classList.remove('active'); });
           cBtn.classList.add('active');
         });
       });
+      if (fbSendBtn) {
+        fbSendBtn.addEventListener('click', async function () {
+          var text = fbMessage ? fbMessage.value.trim() : '';
+          if (text.length < 3) {
+            if (fbStatus) {
+              fbStatus.style.color = '#ef4444';
+              fbStatus.textContent = 'Please write a short message first (at least 3 characters).';
+            }
+            return;
+          }
+          fbSendBtn.disabled = true;
+          fbSendBtn.textContent = 'Sending...';
+          if (fbStatus) {
+            fbStatus.style.color = 'var(--muted)';
+            fbStatus.textContent = '';
+          }
+          try {
+            var supaUrl = 'https://zdpssrcdlitskrdeobcn.supabase.co/rest/v1/user_feedback';
+            var anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkcHNzcmNkbGl0c2tyZGVvYmNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcyOTksImV4cCI6MjExMjIyMzI5OX0.hrCv-70YHGXSjfdRYtaTNTeB3V2D01NS_SdtERBMm-c';
+            var resp = await fetch(supaUrl, {
+              method: 'POST',
+              headers: {
+                apikey: anonKey,
+                Authorization: 'Bearer ' + anonKey,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal'
+              },
+              body: JSON.stringify({
+                user_email: fbEmail && fbEmail.value.trim() ? fbEmail.value.trim() : null,
+                category: fbCatCode,
+                rating: fbRating,
+                message: text,
+                platform: 'landing-page',
+                app_version: '1.0.6'
+              })
+            });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            if (fbStatus) {
+              fbStatus.style.color = 'var(--green)';
+              fbStatus.textContent = 'Thank you! Your feedback was sent.';
+            }
+            if (fbMessage) fbMessage.value = '';
+          } catch (err) {
+            if (fbStatus) {
+              fbStatus.style.color = '#ef4444';
+              fbStatus.textContent = 'Could not submit directly right now—please use Open in Gmail or Copy below.';
+            }
+          } finally {
+            fbSendBtn.disabled = false;
+            fbSendBtn.textContent = 'Send Feedback';
+          }
+        });
+      }
       if (fbGmailBtn) {
         fbGmailBtn.addEventListener('click', function () {
           var body = (fbMessage && fbMessage.value.trim()) || 'Hi, here is my feedback on PERSONAL.OS:';
