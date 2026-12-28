@@ -1,11 +1,11 @@
 {
-  "version": "1.0.24",
+  "version": "1.0.25",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.24",
-  "bundleChecksum": "6a63d108b018ade7aec1754baa970d5c206fa583ce1d52c589f733423e959194",
-  "notes": "Cloud-synced AI Chat History across Groq default, BYOK keys, and Local Ollama: searchable session history, + New Chat, 12-message resume context, and cross-device sync.",
+  "bundleVersion": "1.0.25",
+  "bundleChecksum": "83a5bba177d3da331eb298d1740878ddc1d47efd78ea5a6b27819e719b8cdbe2",
+  "notes": "Slimmed desktop app bundle (~183 MB -> 4.5 MB app.asar) for smaller, faster Windows updates plus persistent updater logs and MB progress display.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.24.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.25.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
