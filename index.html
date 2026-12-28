@@ -530,6 +530,62 @@
       gap: 8px;
     }
 
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .faq-item[open] {
+      border-color: var(--border-strong);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+    .faq-answer {
+      padding: 0 18px 16px;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.6;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .faq-answer strong { color: var(--ink); }
+    .faq-answer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      color: var(--ink);
+    }
+
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; padding-top: 28px; }
       .cards-grid { grid-template-columns: 1fr 1fr; }
@@ -552,6 +608,7 @@
         <nav class="nav-links">
           <a href="#features">Features</a>
           <a href="#install">How to Install</a>
+          <a href="#faq">FAQ</a>
           <a href="./privacy.html">Privacy</a>
         </nav>
         <button id="themeToggle" class="theme-btn mono" type="button">☀ WARM PAPER</button>
@@ -792,6 +849,69 @@
             </li>
           </ol>
         </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">FREQUENTLY ASKED QUESTIONS</div>
+          <h2>AI keys, sync &amp; beta answers</h2>
+        </div>
+        <span class="sub">Everything you need to know before installing.</span>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Which AI API keys work? Only Groq, or ChatGPT &amp; Gemini too?</summary>
+          <div class="faq-answer">
+            <strong>Groq, ChatGPT (OpenAI), Google Gemini, xAI Grok, and OpenRouter all work right now!</strong>
+            Paste your key in <strong>Settings → Account → Personal AI Key</strong> and the app auto-detects the provider from the key prefix:
+            <code>gsk_...</code> (Groq), <code>sk-...</code> (OpenAI / ChatGPT), <code>AIza...</code> (Google Gemini),
+            <code>xai-...</code> (xAI Grok), or <code>sk-or-...</code> (OpenRouter). We highlight Groq first only because its free tier is fast and generous.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need an API key to use PERSONAL.OS?</summary>
+          <div class="faq-answer">
+            <strong>No.</strong> Every beta user gets <strong>15 free AI requests per day</strong> built in with zero setup. All non-AI features—Tasks, Focus Timer, Notes, Habits, Calendar, World Clock, and Weather—are completely unlimited. Adding your own key simply removes the 15/day AI cap.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I get a free Groq API key?</summary>
+          <div class="faq-answer">
+            Open <strong>Settings → Account → Personal AI Key</strong> inside the app and click <strong>GET FREE GROQ KEY ↗</strong> (or visit <code>console.groq.com/keys</code>). Sign in, click <strong>Create API Key</strong>, copy the <code>gsk_...</code> key, paste it into PERSONAL.OS, and tap <strong>SAVE KEY</strong>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is my personal API key safe? Do you store it on your servers?</summary>
+          <div class="faq-answer">
+            <strong>Your key is stored only on your own device</strong> (in local app storage). It is never saved to our database and never synced across devices—each device keeps its own key.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why do Windows SmartScreen or Android show a security warning when installing?</summary>
+          <div class="faq-answer">
+            Because PERSONAL.OS is an early 50-user beta distributed directly outside the Microsoft Store and Google Play Store, it isn&apos;t signed with a paid store certificate yet. On Windows click <strong>More info → Run anyway</strong>; on Android tap <strong>Download anyway</strong> and allow installs from your browser once.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does Windows ↔ Android sync work?</summary>
+          <div class="faq-answer">
+            Sign in with the <strong>same Google or email account</strong> on both your Windows laptop and Android phone/tablet. Tasks, notes, habits, calendar events, and themes sync automatically in real time.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is PERSONAL.OS free, and what will Pro include later?</summary>
+          <div class="faq-answer">
+            The 50-user beta is <strong>100% free</strong>. Future optional Pro plans will focus on extra customization (more themes, ambient soundscapes, custom focus timer modes, and bonus utilities)—never locking away your own BYOK AI key. You can vote on what you&apos;d pay in the in-app <strong>Feedback</strong> poll!
+          </div>
+        </details>
       </div>
     </section>
   </main>
