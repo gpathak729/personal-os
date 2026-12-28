@@ -1,11 +1,11 @@
 {
-  "version": "1.0.19",
+  "version": "1.0.20",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.19",
-  "bundleChecksum": "5d594b576d61f6aa7e6223a9c8e012893aa6c1e20533b15a4df56e8f416efaf8",
-  "notes": "Upgraded Interactive App Tour to 15 guided steps covering Top Bar tools, all 6 Bento widgets, and Settings customization/BYOK/recaps across desktop and mobile.",
+  "bundleVersion": "1.0.20",
+  "bundleChecksum": "cde7c34735b5606116cf5afe92440b843dea4e7410eac606015578162effce6b",
+  "notes": "Mobile & tablet UI optimization: single-row phone header, stacked full-width phone calendar, collapsible Friends bio/memory bar, and desktop-browser Ctrl+K.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.19.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.20.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
