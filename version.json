@@ -1,11 +1,11 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.21",
-  "bundleChecksum": "1303a559d6068c45a999d980edb14097503eba206dbfcd9cce65e5266e67a19f",
-  "notes": "Silent zero-wizard Windows auto-updates with clean tray exit and automatic app relaunch on update (effective for updates from v1.0.21 onward).",
+  "bundleVersion": "1.0.22",
+  "bundleChecksum": "9e21959ea8b9efa2f037d2153f4b1be1526579b0596a03ae181d3b5b6634d0a1",
+  "notes": "Fixed deleted calendar events resurrecting on sync and added Calendar Event & Countdown Reminders across Windows desktop (including tray), Android lock screen, and in-app banner.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.21.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.22.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
