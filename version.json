@@ -1,11 +1,11 @@
 {
-  "version": "1.0.20",
+  "version": "1.0.21",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.20",
-  "bundleChecksum": "cde7c34735b5606116cf5afe92440b843dea4e7410eac606015578162effce6b",
-  "notes": "Mobile & tablet UI optimization: single-row phone header, stacked full-width phone calendar, collapsible Friends bio/memory bar, and desktop-browser Ctrl+K.",
+  "bundleVersion": "1.0.21",
+  "bundleChecksum": "1303a559d6068c45a999d980edb14097503eba206dbfcd9cce65e5266e67a19f",
+  "notes": "Silent zero-wizard Windows auto-updates with clean tray exit and automatic app relaunch on update (effective for updates from v1.0.21 onward).",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.20.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.21.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
