@@ -1,11 +1,11 @@
 {
-  "version": "1.0.25",
+  "version": "1.0.26",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.25",
-  "bundleChecksum": "83a5bba177d3da331eb298d1740878ddc1d47efd78ea5a6b27819e719b8cdbe2",
-  "notes": "Slimmed desktop app bundle (~183 MB -> 4.5 MB app.asar) for smaller, faster Windows updates plus persistent updater logs and MB progress display.",
+  "bundleVersion": "1.0.26",
+  "bundleChecksum": "e9588df6f3a3798e5e906795001aabe91d026dca3dde24584a2ef8404e710ebd",
+  "notes": "Restored the Start with Windows / Start at Login toggle in Settings -> General (desktop-only alongside Minimize to Tray on Close).",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.25.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.26.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
