@@ -1,11 +1,11 @@
 {
-  "version": "1.0.26",
+  "version": "1.0.27",
   "nativeVersion": "1.0.13",
-  "bundleVersion": "1.0.26",
-  "bundleChecksum": "e9588df6f3a3798e5e906795001aabe91d026dca3dde24584a2ef8404e710ebd",
-  "notes": "Restored the Start with Windows / Start at Login toggle in Settings -> General (desktop-only alongside Minimize to Tray on Close).",
+  "bundleVersion": "1.0.27",
+  "bundleChecksum": "4a8864440e4e5d0bf9f1c84b5ae59063ca93aa4ce3a183c5e30bf78317bacce1",
+  "notes": "Clean PDF & Markdown exports (Notes, AI Chat, Quiz), PDF & image AI attachments, AI & Friends dashboard actions, live AI dashboard context, and synced Quiz History + Retry Missed.",
   "bundleUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/dist-bundle.zip",
   "androidUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/app-debug.apk",
-  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.26.exe",
+  "windowsUrl": "https://github.com/gpathak729/personal-os/releases/latest/download/PERSONAL.OS-Setup-1.0.27.exe",
   "downloadPage": "https://gpathak729.github.io/personal-os/"
 }
